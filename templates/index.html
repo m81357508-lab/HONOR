@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Главная — Опросы{% endblock %}
+{% block content %}
+<form method="POST" action="{{ url_for('index') }}">
+    <div class="form-group">
+        <label for="code" data-i18n="home_code_label">Введите 6-значный код опроса:</label>
+        <input type="text" id="code" name="code" data-i18n-placeholder="home_code_placeholder" placeholder="Например: A1B2C3" maxlength="6" required style="text-transform: uppercase; text-align: center; font-size: 1.2rem; letter-spacing: 2px;">
+    </div>
+    <button type="submit" data-i18n="home_go_btn">Перейти к опросу</button>
+</form>
+
+<hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);">
+
+<a href="{{ url_for('create_poll') }}" class="btn btn-secondary" data-i18n="home_create_btn">Создать новый опрос</a>
+
+{% if created_polls or voted_polls %}
+<hr style="margin: 24px 0; border: none; border-top: 1px solid var(--border);">
+
+<div style="margin-top: 16px;">
+    {% if created_polls %}
+        <h3 style="font-size: 1rem; margin-bottom: 10px; color: var(--text-main);" data-i18n="home_my_polls">📌 Созданные мной опросы</h3>
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;">
+            {% for p in created_polls %}
+                <div style="border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: #f8fafc;">
+                    <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 6px;">{{ p.question }}</div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-muted);">
+                        <span>
+                            <span data-i18n="home_code_prefix">Код:</span> <strong>{{ p.code }}</strong>
+                            <span data-i18n="{{ 'status_closed' if p.is_closed else 'status_active' }}">{{ '🔴 Закрыт' if p.is_closed else '🟢 Активен' }}</span>
+                        </span>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="{{ url_for('results_page', code=p.code) }}" style="color: var(--primary); text-decoration: none; font-weight: 600;" data-i18n="link_results">Результаты</a>
+                            <a href="{{ url_for('manage_poll', code=p.code, key=p.admin_key) }}" style="color: #d97706; text-decoration: none; font-weight: 600;" data-i18n="link_manage">Управление</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if voted_polls %}
+        <h3 style="font-size: 1rem; margin-bottom: 10px; color: var(--text-main);" data-i18n="home_voted_polls">✅ Опросы, где я голосовал</h3>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            {% for p in voted_polls %}
+                <a href="{{ url_for('results_page', code=p.code) }}" style="display: block; border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-decoration: none; color: var(--text-main); background: #fff;">
+                    <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 4px;">{{ p.question }}</div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted);">
+                        <span><span data-i18n="home_code_prefix">Код:</span> {{ p.code }}</span>
+                        <span style="color: var(--primary); font-weight: 600;" data-i18n="link_view_results_arrow">Смотреть результаты &rarr;</span>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

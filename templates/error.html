@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Ошибка{% endblock %}
+{% block content %}
+<div style="text-align: center; padding: 20px 0;">
+    <h2 style="font-size: 1.3rem; color: var(--danger); margin-bottom: 12px;" data-i18n="error_title">⚠️ Ошибка</h2>
+    <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 24px;">{{ message }}</p>
+    <a href="{{ url_for('index') }}" class="btn" data-i18n="nav_home">На главную</a>
+</div>
+{% endblock %}

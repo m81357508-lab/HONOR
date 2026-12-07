@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Создать опрос{% endblock %}
+{% block content %}
+<form method="POST" action="{{ url_for('create_poll') }}">
+    <div class="form-group">
+        <label for="question" data-i18n="create_question_label">Текст вопроса:</label>
+        <textarea id="question" name="question" rows="3" data-i18n-placeholder="create_question_placeholder" placeholder="Что вы хотите спросить?" required>{{ question }}</textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="author_name" data-i18n="create_author_label">Ваше имя (необязательно):</label>
+        <input type="text" id="author_name" name="author_name" value="{{ author_name }}" data-i18n-placeholder="create_author_placeholder" placeholder="Аноним">
+    </div>
+
+    <div class="form-group" style="display: flex; align-items: center; gap: 10px; background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid var(--border);">
+        <input type="checkbox" id="allow_multiple" name="allow_multiple" value="1" style="width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer;">
+        <label for="allow_multiple" style="margin-bottom: 0; cursor: pointer; font-weight: 500;" data-i18n="create_allow_multiple">Разрешить выбор нескольких вариантов</label>
+    </div>
+
+    <div class="form-group">
+        <label data-i18n="create_options_label">Варианты ответа (от 2 до 10):</label>
+        <div id="options-container">
+            {% if options %}
+                {% for opt in options %}
+                    <div class="option-row">
+                        <input type="text" name="options[]" value="{{ opt }}" data-i18n-placeholder="create_option_placeholder" placeholder="Вариант ответа" required>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="option-row">
+                    <input type="text" name="options[]" data-i18n-placeholder="create_option_placeholder" placeholder="Вариант 1" required>
+                </div>
+                <div class="option-row">
+                    <input type="text" name="options[]" data-i18n-placeholder="create_option_placeholder" placeholder="Вариант 2" required>
+                </div>
+            {% endif %}
+        </div>
+        <button type="button" id="add-option-btn" class="btn btn-secondary" style="margin-top: 8px;" data-i18n="create_add_option">+ Добавить вариант</button>
+    </div>
+
+    <button type="submit" style="margin-top: 16px;" data-i18n="create_submit_btn">Создать опрос</button>
+</form>
+<a href="{{ url_for('index') }}" class="btn btn-secondary" style="margin-top: 8px; text-align: center; display: block;" data-i18n="nav_home">На главную</a>
+
+<script>
+    document.getElementById('add-option-btn').addEventListener('click', function() {
+        const container = document.getElementById('options-container');
+        if (container.children.length >= 10) {
+            alert(t('create_max_options_alert'));
+            return;
+        }
+        const div = document.createElement('div');
+        div.className = 'option-row';
+        div.innerHTML = `<input type="text" name="options[]" data-i18n-placeholder="create_option_placeholder" placeholder="${t('create_option_n')} ${container.children.length + 1}" required>`;
+        container.appendChild(div);
+    });
+</script>
+{% endblock %}
