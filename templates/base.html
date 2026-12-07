@@ -288,6 +288,231 @@ footer {
         <p data-i18n="footer_copyright">&copy; 2026 Мобильное голосование</p>
     </footer>
 
-    <script src="{{ url_for('static', filename='i18n.js') }}"></script>
+<script>
+      const translations = {
+        ru: {
+          site_title: "🗳️ Опросы онлайн",
+          site_subtitle: "Быстро, удобно, без регистрации",
+          footer_copyright: "© 2026 Мобильное голосование",
+          nav_home: "На главную",
+          home_code_label: "Введите 6-значный код опроса:",
+          home_code_placeholder: "Например: A1B2C3",
+          home_go_btn: "Перейти к опросу",
+          home_create_btn: "Создать новый опрос",
+          home_my_polls: "📌 Созданные мной опросы",
+          home_voted_polls: "✅ Опросы, где я голосовал",
+          home_code_prefix: "Код:",
+          status_closed: "🔴 Закрыт",
+          status_active: "🟢 Активен",
+          link_results: "Результаты",
+          link_manage: "Управление",
+          link_view_results_arrow: "Смотреть результаты →",
+          create_question_label: "Текст вопроса:",
+          create_question_placeholder: "Что вы хотите спросить?",
+          create_author_label: "Ваше имя (необязательно):",
+          create_author_placeholder: "Аноним",
+          create_allow_multiple: "Разрешить выбор нескольких вариантов",
+          create_options_label: "Варианты ответа (от 2 до 10):",
+          create_option_placeholder: "Вариант ответа",
+          create_option_n: "Вариант",
+          create_add_option: "+ Добавить вариант",
+          create_max_options_alert: "Максимально можно добавить до 10 вариантов ответа.",
+          create_submit_btn: "Создать опрос",
+          created_title: "🎉 Опрос успешно создан!",
+          created_code_label: "Код опроса:",
+          created_share_label: "Быстро поделиться:",
+          created_native_share: "📤 Поделиться через устройство",
+          created_vote_link_label: "Ссылка для голосования:",
+          created_copy_vote_btn: "Скопировать ссылку голосования",
+          created_manage_link_label: "Ссылка администратора (сохраните её!):",
+          created_copy_manage_btn: "Скопировать ссылку управления",
+          created_go_vote: "Перейти к голосованию",
+          created_copied: "✅ Скопировано!",
+          share_title: "Голосование онлайн",
+          share_text: "Примите участие в опросе!",
+          vote_author: "Автор:",
+          vote_multiple_badge: "🔀 Несколько вариантов",
+          vote_submit_btn: "Проголосовать",
+          vote_results_without_voting: "Посмотреть результаты без голосования →",
+          results_closed_badge: "Голосование закрыто автором",
+          results_active_badge: "🟢 Голосование активно",
+          results_total: "Всего голосов:",
+          results_back_to_vote: "Вернуться к голосованию",
+          manage_admin_panel: "⚙️ Панель администратора",
+          manage_code_label: "Код опроса:",
+          manage_title: "Управление опросом",
+          manage_reopen_btn: "Открыть голосование снова",
+          manage_close_btn: "Закрыть голосование",
+          manage_edit_title: "Редактирование",
+          manage_edit_locked_prefix: "Редактирование заблокировано, так как уже отдано голосов:",
+          manage_question_label: "Вопрос:",
+          manage_options_label: "Варианты (от 2 до 10):",
+          manage_save_btn: "Сохранить изменения",
+          manage_delete_confirm: "Вы уверены, что хотите полностью удалить этот опрос?",
+          manage_delete_btn: "Удалить опрос навсегда",
+          manage_view_results: "Посмотреть результаты",
+          error_title: "⚠️ Ошибка"
+        },
+        en: {
+          site_title: "🗳️ Online Polls",
+          site_subtitle: "Fast, convenient, no registration",
+          footer_copyright: "© 2026 Mobile Voting",
+          nav_home: "Back to Home",
+          home_code_label: "Enter 6-character poll code:",
+          home_code_placeholder: "e.g., A1B2C3",
+          home_go_btn: "Go to Poll",
+          home_create_btn: "Create New Poll",
+          home_my_polls: "📌 Polls I Created",
+          home_voted_polls: "✅ Polls I Voted In",
+          home_code_prefix: "Code:",
+          status_closed: "🔴 Closed",
+          status_active: "🟢 Active",
+          link_results: "Results",
+          link_manage: "Manage",
+          link_view_results_arrow: "View results →",
+          create_question_label: "Question:",
+          create_question_placeholder: "What would you like to ask?",
+          create_author_label: "Your name (optional):",
+          create_author_placeholder: "Anonymous",
+          create_allow_multiple: "Allow selecting multiple options",
+          create_options_label: "Answer options (2 to 10):",
+          create_option_placeholder: "Answer option",
+          create_option_n: "Option",
+          create_add_option: "+ Add Option",
+          create_max_options_alert: "You can add up to 10 answer options maximum.",
+          create_submit_btn: "Create Poll",
+          created_title: "🎉 Poll successfully created!",
+          created_code_label: "Poll code:",
+          created_share_label: "Quick share:",
+          created_native_share: "📤 Share via device",
+          created_vote_link_label: "Voting link:",
+          created_copy_vote_btn: "Copy voting link",
+          created_manage_link_label: "Admin link (save it!):",
+          created_copy_manage_btn: "Copy management link",
+          created_go_vote: "Go to Voting",
+          created_copied: "✅ Copied!",
+          share_title: "Online Voting",
+          share_text: "Take part in the poll!",
+          vote_author: "Author:",
+          vote_multiple_badge: "🔀 Multiple choices",
+          vote_submit_btn: "Vote",
+          vote_results_without_voting: "View results without voting →",
+          results_closed_badge: "Poll closed by author",
+          results_active_badge: "🟢 Poll is active",
+          results_total: "Total votes:",
+          results_back_to_vote: "Back to Voting",
+          manage_admin_panel: "⚙️ Admin Panel",
+          manage_code_label: "Poll code:",
+          manage_title: "Manage Poll",
+          manage_reopen_btn: "Reopen Voting",
+          manage_close_btn: "Close Voting",
+          manage_edit_title: "Editing",
+          manage_edit_locked_prefix: "Editing is locked because votes have already been cast:",
+          manage_question_label: "Question:",
+          manage_options_label: "Options (2 to 10):",
+          manage_save_btn: "Save Changes",
+          manage_delete_confirm: "Are you sure you want to permanently delete this poll?",
+          manage_delete_btn: "Delete Poll Permanently",
+          manage_view_results: "View Results",
+          error_title: "⚠️ Error"
+        },
+        kk: {
+          site_title: "🗳️ Онлайн сауалнамалар",
+          site_subtitle: "Жылдам, ыңғайлы, тіркелусіз",
+          footer_copyright: "© 2026 Мобильді дауыс беру",
+          nav_home: "Басты бетке",
+          home_code_label: "6 таңбалы сауалнама кодын енгізіңіз:",
+          home_code_placeholder: "Мысалы: A1B2C3",
+          home_go_btn: "Сауалнамаға өту",
+          home_create_btn: "Жаңа сауалнама құру",
+          home_my_polls: "📌 Мен құрған сауалнамалар",
+          home_voted_polls: "✅ Мен дауыс берген сауалнамалар",
+          home_code_prefix: "Код:",
+          status_closed: "🔴 Жабық",
+          status_active: "🟢 Белсенді",
+          link_results: "Нәтижелер",
+          link_manage: "Басқару",
+          link_view_results_arrow: "Нәтижелерді көру →",
+          create_question_label: "Сұрақ мәтіні:",
+          create_question_placeholder: "Не сұрағыңыз келеді?",
+          create_author_label: "Атыңыз (міндетті емес):",
+          create_author_placeholder: "Аноним",
+          create_allow_multiple: "Бірнеше нұсқаны таңдауға рұқсат ету",
+          create_options_label: "Жауап нұсқалары (2-ден 10-ға дейін):",
+          create_option_placeholder: "Жауап нұсқасы",
+          create_option_n: "Нұсқа",
+          create_add_option: "+ Нұсқа қосу",
+          create_max_options_alert: "Ең көбі 10 жауап нұсқасын қосуға болады.",
+          create_submit_btn: "Сауалнама құру",
+          created_title: "🎉 Сауалнама сәтті құрылды!",
+          created_code_label: "Сауалнама коды:",
+          created_share_label: "Жылдам бөлісу:",
+          created_native_share: "📤 Құрылғы арқылы бөлісу",
+          created_vote_link_label: "Дауыс беру сілтемесі:",
+          created_copy_vote_btn: "Дауыс беру сілтемесін көшіру",
+          created_manage_link_label: "Әкімші сілтемесі (оны сақтап қойыңыз!):",
+          created_copy_manage_btn: "Басқару сілтемесін көшіру",
+          created_go_vote: "Дауыс беруге өту",
+          created_copied: "✅ Көшірілді!",
+          share_title: "Онлайн дауыс беру",
+          share_text: "Сауалнамаға қатысыңыз!",
+          vote_author: "Автор:",
+          vote_multiple_badge: "🔀 Бірнеше нұсқа",
+          vote_submit_btn: "Дауыс беру",
+          vote_results_without_voting: "Дауыс бермей нәтижелерді көру →",
+          results_closed_badge: "Дауыс беруді автор жапты",
+          results_active_badge: "🟢 Дауыс беру белсенді",
+          results_total: "Барлық дауыстар:",
+          results_back_to_vote: "Дауыс беруге оралу",
+          manage_admin_panel: "⚙️ Әкімші панелі",
+          manage_code_label: "Сауалнама коды:",
+          manage_title: "Сауалнаманы басқару",
+          manage_reopen_btn: "Дауыс беруді қайта ашу",
+          manage_close_btn: "Дауыс беруді жабу",
+          manage_edit_title: "Өңдеу",
+          manage_edit_locked_prefix: "Өңдеу бұғатталған, себебі дауыс беріліп қойған:",
+          manage_question_label: "Сұрақ:",
+          manage_options_label: "Нұсқалар (2-ден 10-ға дейін):",
+          manage_save_btn: "Өзгерістерді сақтау",
+          manage_delete_confirm: "Бұл сауалнаманы толығымен өшіруге сенімдісіз бе?",
+          manage_delete_btn: "Сауалнаманы біржола өшіру",
+          manage_view_results: "Нәтижелерді көру",
+          error_title: "⚠️ Қате"
+        }
+      };
+
+      function setLanguage(lang) {
+        if (!translations[lang]) return;
+        localStorage.setItem('lang', lang);
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (translations[lang][key]) {
+            el.textContent = translations[lang][key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (translations[lang][key]) {
+            el.placeholder = translations[lang][key];
+          }
+        });
+      }
+
+      function t(key) {
+        const lang = localStorage.getItem('lang') || 'ru';
+        return translations[lang]?.[key] || key;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        setLanguage(localStorage.getItem('lang') || 'ru');
+      });
+    </script>
 </body>
 </html>
